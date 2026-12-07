@@ -190,9 +190,8 @@
             <h3>我們自動收集的資訊:</h3>
             <ul>
                 <li><strong>使用者識別碼</strong>:一個匿名的、隨機產生的識別碼,用於管理您的購買記錄和恢復購買項目,此 ID 不會與您的真實身份關聯。</li>
-                <li><strong>購買項目</strong>:您在本 App 中的購買歷史,用於驗證您的訂閱狀態並解鎖對應的專業版功能。</li>
-                <li><strong>產品互動</strong>:匿名的使用數據,例如您點擊了哪些按鈕、使用了哪些功能,以幫助我們了解 App 的使用情況並進行改善。</li>
-                <li><strong>診斷資料</strong>:包括匿名的當機日誌和效能數據(如啟動時間、錯誤率),用於維護 App 的穩定性和修復技術問題。</li>
+                <li><strong>購買項目</strong>:您在本 App 中的一次性消耗性購買記錄,用於驗證您的付費分析次數。VerifyAI 不採用自動續訂訂閱制。</li>
+                <li><strong>匿名產品互動</strong>:不含個人身分的輕量匿名事件(例如是否檢視本機預檢或範例報告),僅用於改善 App 穩定性與體驗。</li>
             </ul>
 
             <h2>2. 我們如何使用您的資訊</h2>
@@ -200,34 +199,30 @@
             <p>我們將收集到的資訊用於以下目的:</p>
 
             <ul>
-                <li><strong>照片或影片</strong>:<strong>僅用於提供核心的圖片分析服務</strong>。我們會在分析完成後立即將其刪除。</li>
-                <li><strong>使用者識別碼和購買項目</strong>:用於驗證您的付費狀態、解鎖專業版功能,以及讓您在更換裝置後能恢復購買。</li>
-                <li><strong>產品互動和診斷資料</strong>:用於監控 App 的穩定性、修復錯誤、優化效能,並了解如何改善整體使用者體驗。</li>
+                <li><strong>照片</strong>:<strong>僅在您於 App 內明確同意後,用於提供核心反向圖片搜尋與 AI 生成指標分析</strong>。我們不進行臉部身分辨識,亦不識別私人個人。暫存圖片於分析完成後立即刪除。</li>
+                <li><strong>使用者識別碼和購買項目</strong>:用於驗證您的一次性購買交易與同步付費分析餘額。</li>
+                <li><strong>匿名產品互動</strong>:用於量測搜尋可靠性與改善介面體驗,不進行任何第三方廣告追蹤。</li>
             </ul>
 
             <h2>3. 資訊分享與第三方服務</h2>
 
-            <p>我們自身不會將您的個人資訊分享給無關的第三方。但是,為了實現 App 的核心功能,我們必須將您的部分資料傳送給以下第三方合作夥伴:</p>
+            <p>我們絕不出售您的個人資料,也不用於廣告追蹤。只有在您於 App 內明確點擊同意後,我們才會將您選取的單張照片傳送給下列服務商以完成該次分析:</p>
 
             <ul>
-                <li><strong>Apple</strong>:處理所有 App 內購買(訂閱、消耗性項目)的金流與收據驗證。我們無法存取您的付款資訊。</li>
-                <li><strong>RevenueCat</strong>:我們使用 RevenueCat 作為訂閱與購買管理平台。RevenueCat 協助我們管理 App 內購買、驗證收據、追蹤訂閱狀態,以及實現跨平台的購買恢復功能。RevenueCat 可能會根據其隱私權政策收集和處理您的匿名使用者識別碼、購買歷史和訂閱數據。如需更多資訊,請參閱 <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat 隱私權政策</a>。</li>
-                <li><strong>圖片分析服務商</strong>:
+                <li><strong>Apple</strong>:透過 StoreKit 處理所有一次性 App 內購買(消耗性項目)。我們無法存取您的付款卡資訊。</li>
+                <li><strong>RevenueCat</strong>:用於驗證一次性 App 內購買交易與同步您的匿名使用者識別碼及分析餘額。詳情請參閱 <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat 隱私權政策</a>。</li>
+                <li><strong>私有暫存圖片中繼 (Cloudflare Workers &amp; R2)</strong>:分析期間,系統會將轉換後的 JPEG 暫存於私有 Cloudflare R2 空間,並配發最長 5 分鐘有效、標記 <code>noindex</code> 的一次性高熵隨機連結供搜尋引擎讀取;分析結束或發生錯誤時會立即從 R2 刪除。我們不使用 ImgBB 或 tmpfiles.org 等公開圖床。</li>
+                <li><strong>圖片來源與 AI 指標服務商</strong>:
                     <ul>
-                        <li><strong>Google (Cloud Vision API)</strong>:用於臉部偵測和網頁圖片比對。</li>
-                        <li><strong>SerpAPI</strong>:作為一個搜尋代理,將圖片轉發給 Google Lens 和 Yandex 進行反向搜圖。</li>
-                        <li><strong>Shutterstock</strong>:用於確認圖片是否來自其商業圖庫。</li>
+                        <li><strong>Google (Cloud Vision API)</strong>:僅用於公開網頁圖片比對(不進行人臉辨識或人物建檔)。</li>
+                        <li><strong>SerpAPI 與按量備援搜尋服務商 (如 DataForSEO / Serpent API)</strong>:用於執行 Google Lens、Bing 反向搜圖與 Yandex Images 查詢。</li>
+                        <li><strong>Shutterstock API</strong>:用於確認圖片是否出現於商用圖庫。</li>
+                        <li><strong>SightEngine API</strong>:用於提供參考性質的 AI 生成圖片機率指標。</li>
                     </ul>
                 </li>
-                <li><strong>臨時圖片託管服務</strong>:
-                    <ul>
-                        <li><strong>ImgBB / tmpfiles.org</strong>:為了讓部分分析引擎能透過 URL 存取圖片,我們會將圖片短暫上傳至這些服務。</li>
-                    </ul>
-                </li>
-                <li><strong>分析與診斷服務</strong>(例如 Firebase, Sentry):我們可能會與這些服務共享匿名的產品互動和診斷數據,以改善 App。</li>
             </ul>
 
-            <p>這些第三方服務對數據的使用和保留,均受其各自的隱私權政策約束。我們建議您查閱他們的政策以了解詳情。</p>
+            <p>本機免費預檢(EXIF 檢查、截圖特徵與 C2PA 來源憑證讀取)完全於您的 iPhone 本機執行,不會上傳圖片。VerifyAI 絕不會使用您的照片來訓練 AI 模型。</p>
 
             <h2>4. 資料保留與刪除(我們的核心承諾)</h2>
 

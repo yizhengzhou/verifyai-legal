@@ -191,9 +191,8 @@
             <h3>Information We Collect Automatically:</h3>
             <ul>
                 <li><strong>User ID</strong>: An anonymous, randomly generated identifier used to manage your purchases and restore them, which is not linked to your real identity.</li>
-                <li><strong>Purchases</strong>: Your purchase history within the App, used to verify your subscription status and unlock corresponding Pro features.</li>
-                <li><strong>Product Interaction</strong>: Anonymous usage data, such as button clicks and feature usage, to help us understand how the App is used and improve it.</li>
-                <li><strong>Diagnostics</strong>: Includes anonymous crash logs and performance data (e.g., launch times, error rates) used to maintain App stability and fix technical issues.</li>
+                <li><strong>Purchases</strong>: Your one-time consumable purchase history within the App, used to verify your paid analysis credits. VerifyAI does not use auto-renewing subscriptions.</li>
+                <li><strong>Anonymous Product Interaction</strong>: Lightweight anonymous funnel events (e.g., whether pre-check or sample report was viewed), stored without personal identifiers to improve App reliability.</li>
             </ul>
 
             <h2>2. How We Use Your Information</h2>
@@ -201,34 +200,30 @@
             <p>We use the information we collect for the following purposes:</p>
 
             <ul>
-                <li><strong>Photos or Videos</strong>: <strong>Solely to provide the core image analysis service</strong>. We delete them immediately after analysis.</li>
-                <li><strong>User ID and Purchases</strong>: To verify your payment status, unlock Pro features, and allow you to restore purchases on new devices or after reinstallation.</li>
-                <li><strong>Product Interaction and Diagnostics</strong>: To monitor App stability, fix bugs, optimize performance, and understand how to improve the overall user experience.</li>
+                <li><strong>Photos</strong>: <strong>Solely to provide the core reverse image search and AI-indicator analysis service</strong> after your explicit in-app consent. We do not perform facial recognition or identify private individuals. Temporary images are deleted immediately after analysis.</li>
+                <li><strong>User ID and Purchases</strong>: To verify your one-time consumable purchases and synchronize your paid analysis balance.</li>
+                <li><strong>Anonymous Product Interaction</strong>: To measure reliability and improve user experience without third-party ad tracking.</li>
             </ul>
 
             <h2>3. Information Sharing and Third-Party Services</h2>
 
-            <p>We do not share your personal information with unrelated third parties. However, to fulfill the App's core functionality, we must transmit your image data to the following third-party partners:</p>
+            <p>We do not sell your personal information or share it for advertising. Only after you explicitly agree in the App's consent prompt, we transmit the single photo you selected to the following service providers solely to complete your analysis:</p>
 
             <ul>
-                <li><strong>Apple</strong>: For processing all in-App Purchases (subscriptions, consumables) and receipt validation. We do not have access to your payment information.</li>
-                <li><strong>RevenueCat</strong>: We use RevenueCat as our subscription and purchase management platform. RevenueCat helps us manage in-app purchases, validate receipts, track subscription status, and enable cross-platform purchase restoration. RevenueCat may collect and process your anonymous user ID, purchase history, and subscription data in accordance with their privacy policy. For more information, please visit <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat's Privacy Policy</a>.</li>
-                <li><strong>Image Analysis Service Providers</strong>:
+                <li><strong>Apple</strong>: For processing all one-time in-App Purchases (consumables) via StoreKit. We never have access to your payment card details.</li>
+                <li><strong>RevenueCat</strong>: Used to validate one-time in-app purchase transactions and synchronize your anonymous app user ID and paid credit balance. See <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat's Privacy Policy</a>.</li>
+                <li><strong>Temporary Private Image Relay (Cloudflare Workers &amp; R2)</strong>: During analysis, your resized JPEG is placed in a private Cloudflare R2 bucket behind a short-lived single-use random token URL (max 5-minute TTL, marked <code>noindex</code>) so search engines can inspect the image. Our Worker deletes the object from R2 immediately upon completion or error. We do not use public image hosts such as ImgBB or tmpfiles.org.</li>
+                <li><strong>Image Source &amp; AI-Indicator Providers</strong>:
                     <ul>
-                        <li><strong>Google (Cloud Vision API)</strong>: Used for face detection and web image matching.</li>
-                        <li><strong>SerpAPI</strong>: Acts as a search proxy, forwarding images to Google Lens and Yandex for reverse image search.</li>
-                        <li><strong>Shutterstock</strong>: Used to confirm if an image originates from its commercial stock photo library.</li>
+                        <li><strong>Google (Cloud Vision API)</strong>: Used solely for public web image matching (no facial recognition or identity profiling).</li>
+                        <li><strong>SerpAPI &amp; Pay-As-You-Go Backup Search Providers (e.g., DataForSEO / Serpent API)</strong>: Used to perform reverse image searches across Google Lens, Bing Reverse Image Search, and Yandex Images.</li>
+                        <li><strong>Shutterstock API</strong>: Used to check whether an image appears in commercial stock photo libraries.</li>
+                        <li><strong>SightEngine API</strong>: Used to provide an informational AI-generated image probability indicator.</li>
                     </ul>
                 </li>
-                <li><strong>Temporary Image Hosting Services</strong>:
-                    <ul>
-                        <li><strong>ImgBB / tmpfiles.org</strong>: We temporarily upload images to these services so that certain analysis engines (like Google Lens) can access them via a URL.</li>
-                    </ul>
-                </li>
-                <li><strong>Analytics and Diagnostics Services</strong> (e.g., Firebase, Sentry): We may share anonymous product interaction and diagnostic data with these services to improve the App.</li>
             </ul>
 
-            <p>These third-party services' use and retention of data are governed by their respective privacy policies. We recommend reviewing their policies for more details.</p>
+            <p>On-device pre-checks (EXIF inspection, screenshot detection, and C2PA Content Credentials reading) run locally on your iPhone and do not transmit your image. None of your photos are used to train AI models by VerifyAI.</p>
 
             <h2>4. Data Retention and Deletion (Our Core Commitment)</h2>
 
