@@ -212,7 +212,7 @@
             <ul>
                 <li><strong>Apple</strong>: For processing all one-time in-App Purchases (consumables) via StoreKit. We never have access to your payment card details.</li>
                 <li><strong>RevenueCat</strong>: Used to validate one-time in-app purchase transactions and synchronize your anonymous app user ID and paid credit balance. See <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat's Privacy Policy</a>.</li>
-                <li><strong>Temporary Private Image Relay (Cloudflare Workers &amp; R2)</strong>: During analysis, your resized JPEG is placed in a private Cloudflare R2 bucket behind a short-lived single-use random token URL (max 5-minute TTL, marked <code>noindex</code>) so search engines can inspect the image. Our Worker deletes the object from R2 immediately upon completion or error. We do not use public image hosts such as ImgBB or tmpfiles.org.</li>
+                <li><strong>Temporary Private Image Relay (Cloudflare Workers &amp; KV)</strong>: During analysis, your resized JPEG is stored temporarily in private Cloudflare KV behind a short-lived single-use random token URL (hard 5-minute TTL, marked <code>noindex</code>) so search engines can inspect the image. Our Worker deletes the object immediately upon completion or error. We do not use public image hosts such as ImgBB or tmpfiles.org.</li>
                 <li><strong>Image Source &amp; AI-Indicator Providers</strong>:
                     <ul>
                         <li><strong>Google (Cloud Vision API)</strong>: Used solely for public web image matching (no facial recognition or identity profiling).</li>
