@@ -211,12 +211,11 @@
             <ul>
                 <li><strong>Apple（StoreKit 2 與 App Store Server API）</strong>:透過 Apple 原生 StoreKit 處理所有一次性 App 內購買（消耗性項目），並直接向 Apple 驗證交易真實性。我們無法存取您的付款卡資訊，亦不經由第三方金流仲介。</li>
                 <li><strong>私有暫存圖片中繼 (Cloudflare Workers &amp; KV)</strong>:分析期間,系統會將轉換後的 JPEG 短暫存於私有 Cloudflare KV 空間,並配發最長 5 分鐘硬性過期、標記 <code>noindex</code> 的一次性高熵隨機連結供搜尋引擎讀取;分析結束或發生錯誤時會立即刪除。我們不使用 ImgBB 或 tmpfiles.org 等公開圖床。</li>
-                <li><strong>圖片來源與 AI 指標服務商</strong>:
+                <li><strong>圖片來源比對服務商</strong>:
                     <ul>
                         <li><strong>Google (Cloud Vision API)</strong>:僅用於公開網頁圖片比對(不進行人臉辨識或人物建檔)。</li>
                         <li><strong>SerpAPI 與按量備援搜尋服務商 (如 DataForSEO / Serpent API)</strong>:用於執行 Google Lens、Bing 反向搜圖與 Yandex Images 查詢。</li>
                         <li><strong>Shutterstock API</strong>:用於確認圖片是否出現於商用圖庫。</li>
-                        <li><strong>SightEngine API</strong>:用於提供參考性質的 AI 生成圖片機率指標。</li>
                     </ul>
                 </li>
             </ul>
