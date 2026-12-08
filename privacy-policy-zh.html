@@ -209,8 +209,7 @@
             <p>我們絕不出售您的個人資料,也不用於廣告追蹤。只有在您於 App 內明確點擊同意後,我們才會將您選取的單張照片傳送給下列服務商以完成該次分析:</p>
 
             <ul>
-                <li><strong>Apple</strong>:透過 StoreKit 處理所有一次性 App 內購買(消耗性項目)。我們無法存取您的付款卡資訊。</li>
-                <li><strong>RevenueCat</strong>:用於驗證一次性 App 內購買交易與同步您的匿名使用者識別碼及分析餘額。詳情請參閱 <a href="https://www.revenuecat.com/privacy" target="_blank">RevenueCat 隱私權政策</a>。</li>
+                <li><strong>Apple（StoreKit 2 與 App Store Server API）</strong>:透過 Apple 原生 StoreKit 處理所有一次性 App 內購買（消耗性項目），並直接向 Apple 驗證交易真實性。我們無法存取您的付款卡資訊，亦不經由第三方金流仲介。</li>
                 <li><strong>私有暫存圖片中繼 (Cloudflare Workers &amp; KV)</strong>:分析期間,系統會將轉換後的 JPEG 短暫存於私有 Cloudflare KV 空間,並配發最長 5 分鐘硬性過期、標記 <code>noindex</code> 的一次性高熵隨機連結供搜尋引擎讀取;分析結束或發生錯誤時會立即刪除。我們不使用 ImgBB 或 tmpfiles.org 等公開圖床。</li>
                 <li><strong>圖片來源與 AI 指標服務商</strong>:
                     <ul>
